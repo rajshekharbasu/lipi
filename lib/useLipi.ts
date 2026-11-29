@@ -354,27 +354,28 @@ export function useLipi() {
         go("live");
       }
     } else if (bubbleId) {
+      const bubble = messages.find((item) => item.id === bubbleId);
+      const target = bubble?.words?.find((word) => word.token.id === id);
+      if (target) writeMemory(target.token.core, index);
       setMessages((prev) =>
-        prev.map((bubble) => {
-          if (bubble.id !== bubbleId || !bubble.words) return bubble;
-          const words = bubble.words.map((word) =>
+        prev.map((item) => {
+          if (item.id !== bubbleId || !item.words) return item;
+          const words = item.words.map((word) =>
             word.token.id === id ? { ...word, chosenIndex: index, source: "user" as const, ambiguous: false, status: "settled" as const } : word,
           );
-          const target = words.find((word) => word.token.id === id);
-          if (target) writeMemory(target.token.core, index);
           const fakeStates: Record<string, WordState> = {};
           for (const word of words) fakeStates[word.token.id] = word;
           const split = {
             tokens: words.map((word) => word.token),
-            gaps: [...(bubble.gaps ?? words.map((_, index) => (index === 0 ? "" : " ")))],
+            gaps: [...(item.gaps ?? words.map((_, gapIndex) => (gapIndex === 0 ? "" : " ")))],
             tail: "",
             heldId: null,
           };
           return {
-            ...bubble,
+            ...item,
             words,
             edited: true,
-            text: composeDraft(split, fakeStates, bubble.view ?? "native", bubble.replacements ?? {}),
+            text: composeDraft(split, fakeStates, item.view ?? "native", item.replacements ?? {}),
           };
         }),
       );
