@@ -19,7 +19,7 @@ export function ChatHeader({ contact, showSkip, onSkip, onAbout }: ChatHeaderPro
           <path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
-      <h1 className={styles.name}>{contact}</h1>
+      <h2 className={styles.name}>{contact}</h2>
       {showSkip ? (
         <Button className={styles.skip} onClick={onSkip}>
           {copy.skip}

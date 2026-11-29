@@ -17,7 +17,7 @@ export function IntroGate({ onShow, onSkip }: { onShow: () => void; onSkip: () =
         <span className={styles.ink} />
         <span className={styles.spectrum} />
       </div>
-      <h1 className={styles.title}>{copy.gateTitle}</h1>
+      <h2 className={styles.title}>{copy.gateTitle}</h2>
       <p className={styles.body}>{copy.gateBody}</p>
       <div className={styles.sample}>
         <span className={styles.roman}>main</span>

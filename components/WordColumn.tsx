@@ -2,6 +2,7 @@
 
 import { Button } from "@ui-sdk/react/button";
 import { motion, useReducedMotion } from "motion/react";
+import { SlotText } from "slot-text/react";
 import { useRef, useState } from "react";
 import { piece, wordLabel } from "@/lib/compose";
 import { copy } from "@/lib/copy";
@@ -78,6 +79,7 @@ export function WordColumn({
       <Button
         ref={buttonRef}
         className={`${styles.hit} ${ambiguous ? styles.ambiguous : ""} ${flash ? styles.flash : ""} ${word.status === "unknown" ? styles.unknown : ""}`}
+        data-word-id={word.token.id}
         aria-label={wordLabel(word)}
         onClick={press}
         onPointerDown={() => {
@@ -103,16 +105,26 @@ export function WordColumn({
                   transition={{ duration: 0.48, ease: [0.2, 0.7, 0.2, 1] }}
                 />
               )}
-              <motion.span
-                key={renderKey}
-                className={styles.native}
-                lang={lang}
-                initial={reduced ? { opacity: 0 } : { opacity: 0, transform: "translateY(8px)" }}
-                animate={{ opacity: 1, transform: "translateY(0px)" }}
-                transition={{ duration: reduced ? 0.12 : 0.22, ease: [0.2, 0.7, 0.2, 1] }}
-              >
-                {bottom}
-              </motion.span>
+              <span className={reduced ? undefined : styles.arrive}>
+                {reduced ? (
+                  <span className={styles.native} lang={lang}>
+                    {bottom}
+                  </span>
+                ) : (
+                  <SlotText
+                    className={styles.native}
+                    lang={lang}
+                    text={bottom}
+                    options={{
+                      direction: "up",
+                      duration: 180,
+                      stagger: 12,
+                      bounce: 0,
+                      easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+                    }}
+                  />
+                )}
+              </span>
             </>
           )}
           {ambiguous ? <span className={styles.dots} aria-hidden="true" /> : null}

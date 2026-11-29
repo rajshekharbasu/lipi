@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { copy } from "@/lib/copy";
 import { audioEnabled } from "@/lib/params";
 import { useLipi } from "@/lib/useLipi";
@@ -18,7 +17,10 @@ import { ReadingPopover } from "./ReadingPopover";
 import { ReviewSheet } from "./ReviewSheet";
 import { VariantSwitcher } from "./VariantSwitcher";
 import { ViewSwitch } from "./ViewSwitch";
+import { CheckChip } from "./CheckChip";
 import { CoachMark } from "./CoachMark";
+import { ThreadNote } from "./ThreadNote";
+import { WhyPanel } from "./WhyPanel";
 import styles from "./LipiApp.module.css";
 
 export function LipiApp() {
@@ -27,11 +29,13 @@ export function LipiApp() {
   const clip = audioOn ? app.scenario?.audio : undefined;
   const canListen = Boolean(clip && app.audioMatches);
   const listenReason = app.scenario?.audio && !app.audioMatches ? copy.audioFix : copy.audioFree;
-  const modal = app.aboutOpen || app.learnedOpen || app.reviewOpen || (app.popover !== null && app.narrow);
+  const modal = app.aboutOpen || app.learnedOpen || app.reviewOpen;
   const coachCore = app.coach && (app.coach.kind === "word" || app.coach.kind === "bubble") ? app.coach.core : null;
 
   return (
     <div className={styles.stage}>
+      <h1 className="sr-only">{copy.pageTitle}</h1>
+      <WhyPanel onAbout={app.openAbout} />
       <PhoneFrame>
         {app.showGate ? (
           <IntroGate onShow={() => app.leaveGate("demo")} onSkip={() => app.leaveGate("chat")} />
@@ -44,6 +48,7 @@ export function LipiApp() {
             onAbout={app.openAbout}
           />
           <ChatThread
+            note={<ThreadNote onMore={app.openAbout} />}
             messages={app.messages}
             coachCore={app.coach?.kind === "bubble" ? coachCore : null}
             onOpen={app.openBubbleWord}
@@ -59,17 +64,36 @@ export function LipiApp() {
               flashId={app.flashId}
               coachCore={app.coach?.kind === "word" ? coachCore : null}
               remembered={app.remembered}
+              segments={app.segments}
+              segmented={app.segmented}
+              activeSegment={app.activeSegment}
+              focusId={app.focusId}
               onOpen={app.openDraftWord}
               onRetry={app.retry}
               onDismissCoach={app.dismissCoach}
+              onExpand={app.expandWord}
+              onFocused={app.clearFocus}
             />
+          ) : null}
+          {app.popover && app.popoverWord ? (
+            <ReadingPopover
+              word={app.popoverWord}
+              anchor={app.popover.anchor}
+              onClose={app.closePopover}
+              onPick={(index) =>
+                app.choose(app.popoverWord?.token.id ?? "", index, app.popover?.where ?? "draft", app.popover?.bubbleId)
+              }
+            />
+          ) : null}
+          {app.segmented && app.toCheck.length > 0 && app.phase === "live" ? (
+            <CheckChip count={app.toCheck.length} onNext={app.nextToCheck} />
           ) : null}
           {app.coach?.kind === "banner" ? (
             <div className={styles.banner}>
               <CoachMark text={app.coach.text} onDismiss={app.dismissCoach} />
             </div>
           ) : null}
-          {app.chipsOn ? <ExampleChips scenarios={app.scenarios} onPick={app.playChip} /> : null}
+          {app.chipsOn && app.text.length === 0 ? <ExampleChips scenarios={app.scenarios} onPick={app.playChip} /> : null}
           <Composer
             value={app.text}
             readOnly={app.scriptLock || app.phase === "typing"}
@@ -114,17 +138,7 @@ export function LipiApp() {
             onClose={app.closeReview}
           />
         ) : null}
-        {app.popover && app.popoverWord ? (
-          <ReadingPopover
-            word={app.popoverWord}
-            onClose={app.closePopover}
-            onPick={(index) => app.choose(app.popoverWord?.token.id ?? "", index, app.popover?.where ?? "draft", app.popover?.bubbleId)}
-          />
-        ) : null}
       </PhoneFrame>
-      <Link className={styles.side} href="/case-study">
-        {copy.caseStudy}
-      </Link>
       {app.params.research && !modal ? <VariantSwitcher variant={app.params.variant} onChange={app.setVariant} /> : null}
     </div>
   );

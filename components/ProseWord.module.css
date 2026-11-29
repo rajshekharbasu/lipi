@@ -1,0 +1,57 @@
+.word {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.word::after {
+  content: "";
+  position: absolute;
+  inset: -8px -2px;
+}
+
+.body {
+  display: inline-block;
+}
+
+.raw .body {
+  font-family: var(--font-latin);
+  color: var(--ink-2);
+  font-weight: 450;
+}
+
+.ambiguous::before,
+.ink {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 2px;
+}
+
+.ambiguous::before {
+  background: var(--spectrum);
+  -webkit-mask: radial-gradient(circle, #000 1px, transparent 1.2px) 0 0 / 6px 2px repeat-x;
+  mask: radial-gradient(circle, #000 1px, transparent 1.2px) 0 0 / 6px 2px repeat-x;
+}
+
+.ink {
+  background: var(--ink);
+  animation: ink 1.5s var(--ease) forwards;
+}
+
+@keyframes ink {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

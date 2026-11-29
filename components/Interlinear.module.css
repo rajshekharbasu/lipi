@@ -2,7 +2,7 @@
   flex: none;
   max-height: 40%;
   overflow: auto;
-  padding: var(--s3) var(--s4) var(--s2);
+  padding: var(--s4) var(--s4) var(--s4);
   border-top: 1px solid var(--line);
   overscroll-behavior: contain;
 }
@@ -15,7 +15,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 2px 8px;
+  gap: 16px 18px;
 }
 
 .chip {
@@ -55,8 +55,33 @@
   line-height: 20px;
 }
 
+.prose {
+  margin: 0 0 var(--s2);
+  font-family: var(--font-deva);
+  font-size: 18px;
+  line-height: 32px;
+  font-weight: 500;
+}
+
+.active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 10px;
+  margin: var(--s1) calc(-1 * var(--s3)) var(--s3);
+  padding: var(--s2) var(--s3);
+  background: var(--paper-2);
+  border-radius: var(--radius);
+}
+
+.typingInline {
+  font-family: var(--font-latin);
+  color: var(--ink-2);
+}
+
 .spoken {
-  margin: var(--s2) 0 0;
+  display: block;
+  margin: var(--s3) 0 0;
   font-family: var(--font-deva);
   font-size: 22px;
   line-height: 36px;

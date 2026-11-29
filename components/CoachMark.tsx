@@ -1,6 +1,8 @@
 "use client";
 
 import { Button } from "@ui-sdk/react/button";
+import { useReducedMotion } from "motion/react";
+import { SlotText } from "slot-text/react";
 import styles from "./CoachMark.module.css";
 
 interface CoachMarkProps {
@@ -9,10 +11,15 @@ interface CoachMarkProps {
 }
 
 export function CoachMark({ text, onDismiss }: CoachMarkProps) {
+  const reduced = useReducedMotion() ?? false;
   return (
     <div className={styles.mark} role="status">
       <span className={styles.pulse} aria-hidden="true" />
-      <span>{text}</span>
+      {reduced ? (
+        <span>{text}</span>
+      ) : (
+        <SlotText text={text} options={{ direction: "up", duration: 180, stagger: 12, bounce: 0 }} />
+      )}
       <Button className={styles.dismiss} aria-label="Dismiss tip" onClick={onDismiss}>
         ×
       </Button>

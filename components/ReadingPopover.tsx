@@ -1,65 +1,167 @@
 "use client";
 
-import {
-  Listbox,
-  ListboxItem,
-  ListboxItemIndicator,
-} from "@ui-sdk/react/listbox";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { copy } from "@/lib/copy";
-import type { ReadingLang, WordState } from "@/lib/types";
-import { Sheet } from "./Sheet";
+import { cx } from "@/lib/cx";
+import type { WordState } from "@/lib/types";
 import styles from "./ReadingPopover.module.css";
 
-function langLabel(lang: ReadingLang): string {
-  if (lang === "hi") return "Hindi";
-  if (lang === "en") return "English";
-  return "As typed";
+function ReadingList({ word, onPick }: { word: WordState; onPick: (index: number) => void }) {
+  const base = useId();
+  const selected = word.chosenIndex ?? word.guessIndex;
+  const options = [...word.readings.map((_, index) => index), -1];
+  const [active, setActive] = useState(Math.max(0, options.indexOf(selected)));
+  const ref = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    ref.current?.focus();
+  }, []);
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActive((current) => (current + 1) % options.length);
+    }
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActive((current) => (current - 1 + options.length) % options.length);
+    }
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onPick(options[active] ?? selected);
+    }
+  }
+
+  return (
+    <ul
+      ref={ref}
+      role="listbox"
+      tabIndex={0}
+      aria-label={copy.popoverTitle}
+      aria-activedescendant={`${base}-${active}`}
+      className={styles.list}
+      onKeyDown={onKeyDown}
+    >
+      {word.readings.map((reading, index) => {
+        const on = index === selected;
+        return (
+          <li
+            key={`${index}:${reading.render}`}
+            id={`${base}-${index}`}
+            role="option"
+            aria-selected={on}
+            className={cx(styles.row, active === index && styles.active)}
+            onClick={() => onPick(index)}
+          >
+            <span className={cx(styles.dot, on && styles.on)} aria-hidden="true" />
+            <span className={styles.render} lang="hi">
+              {reading.render}
+            </span>
+            <span className={styles.gloss}>
+              {reading.gloss}
+              {index === word.guessIndex && word.readings.length > 1 ? ` · ${copy.guessLabel}` : ""}
+            </span>
+          </li>
+        );
+      })}
+      <li
+        id={`${base}-${word.readings.length}`}
+        role="option"
+        aria-selected={selected === -1}
+        className={cx(styles.keep, active === word.readings.length && styles.active)}
+        onClick={() => onPick(-1)}
+      >
+        {copy.keepOption}
+      </li>
+    </ul>
+  );
 }
 
-function selectedValue(word: WordState): string {
-  if (word.chosenIndex === -1) return "keep";
-  return String(word.chosenIndex ?? word.guessIndex);
+function ReadingSummary({ word, onKeep }: { word: WordState; onKeep: () => void }) {
+  const reading = word.readings[0];
+  if (!reading) return null;
+  return (
+    <div className={styles.summary}>
+      <p className={styles.meaning}>{reading.gloss}</p>
+      <button type="button" className={styles.keepLink} onClick={onKeep}>
+        {copy.keepOption}
+      </button>
+    </div>
+  );
+}
+
+function AnchoredPopover({
+  anchor,
+  title,
+  onClose,
+  children,
+}: {
+  anchor: HTMLElement;
+  title: string;
+  onClose: () => void;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [style, setStyle] = useState<CSSProperties>({ visibility: "hidden" });
+
+  useLayoutEffect(() => {
+    const pop = ref.current;
+    const frame = anchor.closest<HTMLElement>("[data-phone]");
+    if (!pop || !frame) return;
+    const frameBox = frame.getBoundingClientRect();
+    const wordBox = anchor.getBoundingClientRect();
+    const width = pop.offsetWidth;
+    const left = Math.min(Math.max(wordBox.left - frameBox.left, 8), Math.max(8, frameBox.width - width - 8));
+    const above = wordBox.top - frameBox.top > 160;
+    setStyle({
+      left,
+      transformOrigin: above ? "left bottom" : "left top",
+      ...(above ? { bottom: frameBox.bottom - wordBox.top + 6 } : { top: wordBox.bottom - frameBox.top + 6 }),
+    });
+  }, [anchor]);
+
+  useEffect(() => {
+    function onDown(event: PointerEvent) {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (ref.current?.contains(target) || anchor.contains(target)) return;
+      onClose();
+    }
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      if (anchor.isConnected) anchor.focus();
+    };
+  }, [anchor, onClose]);
+
+  return (
+    <div ref={ref} className={styles.popover} style={style} role="dialog" aria-label={title}>
+      {children}
+    </div>
+  );
 }
 
 export function ReadingPopover({
   word,
+  anchor,
   onClose,
   onPick,
 }: {
   word: WordState;
+  anchor: HTMLElement;
   onClose: () => void;
   onPick: (index: number) => void;
 }) {
+  const choosing = word.readings.length > 1;
   return (
-    <Sheet title={copy.popoverTitle} onClose={onClose}>
-      <Listbox
-        className={styles.list}
-        aria-label={copy.popoverTitle}
-        value={selectedValue(word)}
-        onValueChange={(value) => {
-          if (value == null) return;
-          onPick(value === "keep" ? -1 : Number(value));
-        }}
-      >
-        {word.readings.map((reading, index) => (
-          <ListboxItem key={`${index}:${reading.render}`} value={String(index)}>
-            <span className={styles.copy}>
-              <span className={styles.render} lang="hi">
-                {reading.render}
-              </span>
-              <span className={styles.gloss}>{reading.gloss}</span>
-              {index === word.guessIndex ? <span className={styles.guess}>{copy.guessLabel}</span> : null}
-            </span>
-            <span className={styles.lang}>{langLabel(reading.lang)}</span>
-            <ListboxItemIndicator>
-              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-                <path d="M3 8.5 6.2 12 13 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-              </svg>
-            </ListboxItemIndicator>
-          </ListboxItem>
-        ))}
-        <ListboxItem value="keep">{copy.keepOption}</ListboxItem>
-      </Listbox>
-    </Sheet>
+    <AnchoredPopover anchor={anchor} title={choosing ? copy.popoverTitle : word.token.core} onClose={onClose}>
+      {choosing ? (
+        <>
+          <p className={styles.title}>{copy.popoverTitle}</p>
+          <ReadingList word={word} onPick={onPick} />
+        </>
+      ) : (
+        <ReadingSummary word={word} onKeep={() => onPick(-1)} />
+      )}
+    </AnchoredPopover>
   );
 }

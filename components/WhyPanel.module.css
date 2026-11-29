@@ -1,0 +1,120 @@
+.panel {
+  flex: 0 1 360px;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-latin);
+  font-size: 32px;
+  line-height: 36px;
+  font-variation-settings: "wdth" 125, "wght" 600;
+}
+
+.body {
+  margin: 0;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.example {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s4);
+  padding: var(--s4);
+  background: var(--paper-2);
+  border-radius: var(--radius);
+}
+
+.pair {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.roman {
+  font-size: 12px;
+  line-height: 14px;
+  color: var(--ink-2);
+}
+
+.native {
+  font-family: var(--font-deva);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+}
+
+.gloss {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.or {
+  padding-bottom: 20px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.try {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.try::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  margin-right: var(--s2);
+  vertical-align: middle;
+  background: var(--spectrum);
+  -webkit-mask: radial-gradient(circle, #000 1px, transparent 1.2px) 0 0 / 6px 2px repeat-x;
+  mask: radial-gradient(circle, #000 1px, transparent 1.2px) 0 0 / 6px 2px repeat-x;
+}
+
+.links {
+  display: flex;
+  gap: var(--s4);
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.links a,
+.links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.fine {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 960px) {
+  .panel {
+    display: none;
+  }
+}

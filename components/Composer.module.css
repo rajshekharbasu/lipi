@@ -2,7 +2,7 @@
   display: flex;
   align-items: flex-end;
   gap: var(--s2);
-  padding: var(--s2) var(--s3) var(--s1);
+  padding: 12px var(--s4) 8px;
 }
 
 .input {

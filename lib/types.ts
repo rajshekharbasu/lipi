@@ -77,6 +77,8 @@ export interface DraftSplit {
   tail: string;
   /** Word the caret is inside, or the unfinished last word. Not converted until a pause. */
   heldId: string | null;
+  /** Index of the token containing or just before the caret. -1 if none. */
+  caretIndex: number;
 }
 
 export interface ChatBubble {

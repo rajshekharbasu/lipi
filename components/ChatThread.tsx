@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { ChatBubble } from "@/lib/types";
 import { Bubble } from "./Bubble";
 import styles from "./ChatThread.module.css";
@@ -8,11 +8,12 @@ import styles from "./ChatThread.module.css";
 interface ChatThreadProps {
   messages: ChatBubble[];
   coachCore: string | null;
+  note?: ReactNode;
   onOpen: (bubbleId: string, wordId: string, anchor: HTMLElement) => void;
   onDismissCoach: () => void;
 }
 
-export function ChatThread({ messages, coachCore, onOpen, onDismissCoach }: ChatThreadProps) {
+export function ChatThread({ messages, coachCore, note, onOpen, onDismissCoach }: ChatThreadProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -23,6 +24,7 @@ export function ChatThread({ messages, coachCore, onOpen, onDismissCoach }: Chat
 
   return (
     <div ref={ref} className={styles.thread} role="log" aria-live="off" aria-relevant="additions">
+      {note}
       {messages.map((bubble) => (
         <Bubble
           key={bubble.id}

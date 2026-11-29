@@ -1,6 +1,10 @@
 /** Product copy from the spec deck. The name is a placeholder for the human. */
 export const AUTHOR_NAME = "[Your Name]";
 
+export function checkCount(count: number): string {
+  return count === 1 ? "1 word to check" : `${count} words to check`;
+}
+
 export const copy = {
   placeholder: "Type the way you text…",
   coach1: "Tap to check this word.",
@@ -26,6 +30,18 @@ export const copy = {
   aboutScripted: "Scripted responses, no live model calls.",
   aboutBy: `A prototype by ${AUTHOR_NAME}. Not affiliated with or endorsed by Sarvam AI.`,
   caseStudy: "Read the case study →",
+  whyEyebrow: "A design prototype",
+  whyTitle: "A model has to guess how to read Hinglish. Lipi shows you the guess.",
+  whyBody1:
+    "Many people in India text Hindi in English letters, mixed with English words. Some words can be read two ways: “main” is मैं (I) or “main”, and “ki” is कि (that) or की (of).",
+  whyBody2:
+    "A transliteration model picks one reading and returns a single answer, so you can't see what it chose. Lipi puts the reading under every word you type, flags the ones that could go either way, and lets you fix them in one tap.",
+  whyTry: "Try it: tap the underlined word on the phone.",
+  whyNote:
+    "A model has to guess how to read Hindi typed in English letters. Lipi shows its guess under each word, so you can fix it before you send.",
+  whyMore: "About this prototype",
+  pageTitle: "Lipi, a code-mixed Hindi–English composer",
+  checkNext: "Next",
   skip: "Skip",
   about: "About Lipi",
   close: "Close",

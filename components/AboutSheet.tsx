@@ -4,6 +4,7 @@ import { Button } from "@ui-sdk/react/button";
 import { Switch, SwitchThumb } from "@ui-sdk/react/switch";
 import Link from "next/link";
 import { copy } from "@/lib/copy";
+import { CASE_STUDY_READY } from "@/lib/flags";
 import { audioEnabled } from "@/lib/params";
 import { Sheet } from "./Sheet";
 import styles from "./AboutSheet.module.css";
@@ -24,9 +25,11 @@ export function AboutSheet({ compare, onCompare, onReplay, onLearned, onClose }:
       <p className={styles.lines}>
         {copy.aboutDesigned} · {copy.aboutScripted} · {copy.aboutBy}
       </p>
-      <p className={styles.links}>
-        <Link href="/case-study">{copy.caseStudy}</Link>
-      </p>
+      {CASE_STUDY_READY ? (
+        <p className={styles.links}>
+          <Link href="/case-study">{copy.caseStudy}</Link>
+        </p>
+      ) : null}
       <Button className={styles.action} onClick={onLearned}>
         {copy.learnedLink}
       </Button>

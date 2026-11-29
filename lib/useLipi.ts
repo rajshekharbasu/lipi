@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { composeDraft, hasSettled, matchesExpected, wordLabel } from "@/lib/compose";
 import { copy } from "@/lib/copy";
 import { convert, errorWord, interpret, pendingWord } from "@/lib/fakeModel";
@@ -9,6 +9,7 @@ import { CHIP_MS, INTRO_MS, characterDelay, sleep } from "@/lib/intro";
 import { forgetCore, memoryStore, recordChoice } from "@/lib/memory";
 import { defaultParams, parseParams } from "@/lib/params";
 import { defaultScenario, getScenario, getScenarios, scenarioStillActive } from "@/lib/scenario";
+import { FULL_LIMIT, segmentOf, segmentTokens } from "@/lib/segments";
 import { splitDraft } from "@/lib/tokenize";
 import type { ChatBubble, LipiParams, MemoryMap, Variant, ViewMode, WordState } from "@/lib/types";
 
@@ -93,6 +94,8 @@ export function useLipi() {
   const [typingDone, setTypingDone] = useState(false);
   const [showGate, setShowGate] = useState(true);
   const [entered, setEntered] = useState(false);
+  const [manualSegment, setManualSegment] = useState<number | null>(null);
+  const [focusId, setFocusId] = useState<string | null>(null);
 
   const paramsRef = useRef(params);
   const textRef = useRef(text);
@@ -112,6 +115,7 @@ export function useLipi() {
   const introFinished = useRef(false);
   const skipIntro = useRef(false);
   const rememberedShown = useRef(new Set<string>());
+  const lastCheckRef = useRef<string | null>(null);
 
   function go(next: Phase) {
     phaseRef.current = next;
@@ -254,6 +258,7 @@ export function useLipi() {
     statesRef.current = pruned;
     setStates(pruned);
 
+    if (source === "user") setManualSegment(null);
     if (source === "user" && scenarioRef.current) {
       const scenario = getScenario(scenarioRef.current);
       if (!scenario || !scenarioStillActive(scenario.input, nextText)) setScenario(null);
@@ -275,6 +280,9 @@ export function useLipi() {
     setCaret(0);
     setStates({});
     setScenario(null);
+    setManualSegment(null);
+    setFocusId(null);
+    lastCheckRef.current = null;
   }
 
   function commitSend() {
@@ -370,6 +378,7 @@ export function useLipi() {
             gaps: [...(item.gaps ?? words.map((_, gapIndex) => (gapIndex === 0 ? "" : " ")))],
             tail: "",
             heldId: null,
+            caretIndex: -1,
           };
           return {
             ...item,
@@ -536,6 +545,39 @@ export function useLipi() {
     setEntered(true);
   }
 
+  function segmentForId(id: string): number | null {
+    const draft = splitDraft(textRef.current, caretRef.current);
+    const index = draft.tokens.findIndex((token) => token.id === id);
+    return index === -1 ? null : segmentOf(segmentTokens(draft.tokens), index);
+  }
+
+  function expandWord(id: string) {
+    const segment = segmentForId(id);
+    if (segment === null) return;
+    setManualSegment(segment);
+    if (statesRef.current[id]?.ambiguous) setFocusId(id);
+  }
+
+  function nextToCheck() {
+    const draft = splitDraft(textRef.current, caretRef.current);
+    const ids = draft.tokens.filter((token) => statesRef.current[token.id]?.ambiguous).map((token) => token.id);
+    if (ids.length === 0) return;
+    const start = lastCheckRef.current ? ids.indexOf(lastCheckRef.current) + 1 : 0;
+    const id = ids[start % ids.length] ?? ids[0];
+    if (!id) return;
+    lastCheckRef.current = id;
+    setManualSegment(segmentForId(id));
+    setFocusId(id);
+  }
+
+  const openDraftWord = useCallback((id: string, anchor: HTMLElement) => {
+    setPopover({ id, where: "draft", anchor });
+  }, []);
+
+  const clearFocus = useCallback(() => setFocusId(null), []);
+
+  const closePopover = useCallback(() => setPopover(null), []);
+
   function setVariant(variant: Variant) {
     const url = new URL(window.location.href);
     url.searchParams.set("v", variant);
@@ -567,27 +609,9 @@ export function useLipi() {
 
   useEffect(() => {
     if (!ready || !entered) return;
-    if (skipIntro.current || !paramsRef.current.intro) {
-      setChipsOn(true);
-      go("live");
-      return;
-    }
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (memoryStore.readIntroSeen() || reduced) {
-      fillSnapshot(paramsRef.current.variant);
-      return;
-    }
-    go("typing");
-    setScenario("meeting");
-    const controller = new AbortController();
-    ghostAbort.current = controller;
-    void runGhost(meeting.input, INTRO_MS, controller.signal).then(() => {
-      if (!controller.signal.aborted) setTypingDone(true);
-    });
-    return () => {
-      controller.abort();
-      invalidate();
-    };
+    setChipsOn(true);
+    go("live");
+    memoryStore.writeIntroSeen(true);
     // Intro runs once after params are read from the URL.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, entered]);
@@ -659,6 +683,13 @@ export function useLipi() {
     if (!word) return { word: null, typing: token.raw };
     return { word, typing: null };
   });
+  const segments = segmentTokens(split.tokens);
+  const segmented = view === "native" && split.tokens.length > FULL_LIMIT;
+  const autoSegment = segmentOf(segments, split.caretIndex >= 0 ? split.caretIndex : split.tokens.length - 1);
+  const activeSegment =
+    segmented && manualSegment !== null && manualSegment < segments.length ? manualSegment : autoSegment;
+  const toCheck =
+    params.variant === "a" ? split.tokens.filter((token) => states[token.id]?.ambiguous).map((token) => token.id) : [];
   const reviewWords = reviewIds.flatMap((id) => {
     const word = states[id];
     return word ? [word] : [];
@@ -738,9 +769,17 @@ export function useLipi() {
       memoryStore.write({});
       setMemoryTick((tick) => tick + 1);
     },
-    openDraftWord: (id: string, anchor: HTMLElement) => setPopover({ id, where: "draft", anchor }),
+    segments,
+    segmented,
+    activeSegment,
+    toCheck,
+    focusId,
+    expandWord,
+    nextToCheck,
+    clearFocus,
+    openDraftWord,
     openBubbleWord: (bubbleId: string, id: string, anchor: HTMLElement) =>
       setPopover({ id, where: "bubble", bubbleId, anchor }),
-    closePopover: () => setPopover(null),
+    closePopover,
   };
 }

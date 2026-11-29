@@ -55,6 +55,7 @@ export function splitDraft(text: string, caret: number): DraftSplit {
   let index = 0;
   let heldId: string | null = null;
   let lastIncomplete: string | null = null;
+  let caretIndex = -1;
 
   for (const span of spansOf(text)) {
     const edges = splitEdges(span.raw);
@@ -74,12 +75,13 @@ export function splitDraft(text: string, caret: number): DraftSplit {
     if (boundedCaret > span.start && boundedCaret < span.end) heldId = token.id;
     const complete = edges.trail.length > 0 || followedBySpace(text, span.end);
     if (!complete) lastIncomplete = token.id;
+    if (span.start < boundedCaret) caretIndex = index;
     cursor = span.end;
     index += 1;
   }
 
   if (!heldId) heldId = lastIncomplete;
-  return { tokens, gaps, tail: text.slice(cursor), heldId };
+  return { tokens, gaps, tail: text.slice(cursor), heldId, caretIndex };
 }
 
 export function tokenById(split: DraftSplit, id: string): Token | null {

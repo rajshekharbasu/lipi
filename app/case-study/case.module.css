@@ -10,6 +10,7 @@
   line-height: 36px;
   font-weight: 600;
   letter-spacing: -0.022em;
+  font-variation-settings: "wdth" 125, "wght" 600;
 }
 
 .page h2 {
@@ -38,4 +39,124 @@
   color: var(--ink-2);
   font-size: 15px;
   line-height: 22px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: var(--s4);
+  margin: var(--s4) 0 var(--s8);
+  padding: var(--s4);
+  background: var(--paper-2);
+  border-radius: var(--radius-lg);
+}
+
+.summary dl {
+  margin: 0;
+}
+
+.summary dt {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.summary dd {
+  margin: 0 0 var(--s3);
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.clip {
+  width: 100%;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.examples,
+.findings {
+  padding-left: 1.2em;
+}
+
+.example {
+  margin-bottom: var(--s1);
+  font-size: 17px;
+}
+
+.mark {
+  background: none;
+  color: inherit;
+  border-bottom: 2px dotted var(--spectrum-orange);
+}
+
+.thesis {
+  margin: var(--s6) 0;
+  font-size: 20px;
+  line-height: 30px;
+  font-variation-settings: "wdth" 110, "wght" 600;
+}
+
+.variants {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3);
+  margin: var(--s4) 0;
+}
+
+.variants figure {
+  margin: 0;
+}
+
+.variants img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.variants figcaption {
+  margin-top: var(--s2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.findings blockquote {
+  margin: var(--s2) 0 var(--s4);
+  padding-left: var(--s3);
+  border-left: 2px solid var(--line);
+  color: var(--ink-2);
+}
+
+.findings footer {
+  font-size: 13px;
+}
+
+.plain {
+  padding-left: 1.2em;
+}
+
+@media (max-width: 560px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .clip {
+    max-width: 220px;
+    justify-self: center;
+  }
+
+  .variants {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 70%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .variants figure {
+    scroll-snap-align: start;
+  }
 }
