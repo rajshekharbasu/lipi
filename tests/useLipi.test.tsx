@@ -7,13 +7,13 @@ import { useLipi } from "@/lib/useLipi";
 
 beforeEach(() => {
   window.history.replaceState(null, "", "/?intro=0&latency=0&reset=1");
-  window.matchMedia = (query: string) =>
+  window.matchMedia = ((query: string) =>
     ({
       matches: false,
       media: query,
       addEventListener() {},
       removeEventListener() {},
-    }) as MediaQueryList;
+    })) as unknown as typeof window.matchMedia;
 });
 
 it("converts the held word on send", () => {
