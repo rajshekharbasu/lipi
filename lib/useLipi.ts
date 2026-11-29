@@ -295,7 +295,26 @@ export function useLipi() {
     return outgoing.id;
   }
 
+  function flushDraft() {
+    const split = splitDraft(textRef.current, textRef.current.length);
+    const todo = split.tokens.filter((token) => {
+      const word = statesRef.current[token.id];
+      return !word || word.status === "pending";
+    });
+    if (todo.length === 0) return;
+    invalidate();
+    const words = interpret(todo, {
+      scenarioId: scenarioRef.current ?? undefined,
+      memory: memoryStore.read(),
+    });
+    const next = { ...statesRef.current };
+    for (const word of words) next[word.token.id] = word;
+    statesRef.current = next;
+    setStates(next);
+  }
+
   function send(force = false) {
+    flushDraft();
     if (!hasSettled(statesRef.current)) return;
     if (paramsRef.current.variant === "b" && !force) {
       const split = splitDraft(textRef.current, caretRef.current);
@@ -666,7 +685,7 @@ export function useLipi() {
     memory: memoryTick >= 0 ? memoryStore.read() : ({} as MemoryMap),
     columns,
     spoken,
-    canSend: hasSettled(states) && !scriptLock && phase !== "typing",
+    canSend: splitDraft(text, caret).tokens.length > 0 && !scriptLock && phase !== "typing",
     audioMatches: scenario ? matchesExpected(native, scenario.expectedNative) : false,
     showAmbiguous: params.variant === "a",
     setView,
