@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { composeDraft, hasSettled, matchesExpected, wordLabel } from "@/lib/compose";
 import { copy } from "@/lib/copy";
 import { convert, errorWord, interpret, pendingWord } from "@/lib/fakeModel";
+import { mergeConverted } from "@/lib/merge";
 import { CHIP_MS, INTRO_MS, characterDelay, sleep } from "@/lib/intro";
 import { forgetCore, memoryStore, recordChoice } from "@/lib/memory";
 import { defaultParams, parseParams } from "@/lib/params";
@@ -100,7 +101,8 @@ export function useLipi() {
   const scenarioRef = useRef<string | null>(null);
   const phaseRef = useRef<Phase>("boot");
   const viewRef = useRef<ViewMode>("native");
-  const seqRef = useRef(0);
+  const epochRef = useRef(0);
+  const inFlight = useRef(new Set<string>());
   const boundaryTimer = useRef<number | null>(null);
   const pauseTimer = useRef<number | null>(null);
   const flashTimer = useRef<number | null>(null);
@@ -120,8 +122,17 @@ export function useLipi() {
     setScenarioId(id);
   }
 
+  function memoryForConvert() {
+    return memoryStore.read();
+  }
+
+  function noteRemembered(cores: string[]) {
+    if (cores.length > 0) showRemembered();
+  }
+
   function invalidate() {
-    seqRef.current += 1;
+    epochRef.current += 1;
+    inFlight.current.clear();
     if (boundaryTimer.current !== null) window.clearTimeout(boundaryTimer.current);
     if (pauseTimer.current !== null) window.clearTimeout(pauseTimer.current);
     boundaryTimer.current = null;
@@ -153,13 +164,15 @@ export function useLipi() {
   }
 
   async function runConvert(includeHeld: boolean) {
-    const mySeq = ++seqRef.current;
+    const myEpoch = epochRef.current;
     const split = splitDraft(textRef.current, caretRef.current);
     const todo = split.tokens.filter((token) => {
       if (!includeHeld && token.id === split.heldId) return false;
+      if (inFlight.current.has(token.id)) return false;
       return needsConvert(statesRef.current[token.id]);
     });
     if (todo.length === 0) return;
+    for (const token of todo) inFlight.current.add(token.id);
 
     const pending = { ...statesRef.current };
     for (const token of todo) {
@@ -171,36 +184,27 @@ export function useLipi() {
     try {
       const result = await convert(todo, {
         scenarioId: scenarioRef.current ?? undefined,
-        memory: memoryStore.read(),
+        memory: memoryForConvert(),
         latency: paramsRef.current.latency,
         fail: paramsRef.current.fail,
       });
-      if (mySeq !== seqRef.current) return;
+      if (myEpoch !== epochRef.current) return;
       const latest = splitDraft(textRef.current, caretRef.current);
-      const valid = new Set(latest.tokens.map((token) => token.id));
-      const next = { ...statesRef.current };
-      let rememberedHit = false;
-      let spoken = "";
-      for (const word of result) {
-        if (!valid.has(word.token.id)) continue;
-        const current = next[word.token.id];
-        if (current && current.status === "settled" && current.source !== "model") continue;
-        next[word.token.id] = word;
-        if (word.source === "memory") rememberedHit = true;
-        if (word.status === "settled") spoken = wordLabel(word);
-      }
-      statesRef.current = next;
-      setStates(next);
-      if (rememberedHit) showRemembered();
-      if (spoken) announce(spoken);
+      const merged = mergeConverted(statesRef.current, result, new Set(latest.tokens.map((token) => token.id)));
+      statesRef.current = merged.states;
+      setStates(merged.states);
+      noteRemembered(merged.rememberedCores);
+      if (merged.lastSettled) announce(wordLabel(merged.lastSettled));
     } catch {
-      if (mySeq !== seqRef.current) return;
+      if (myEpoch !== epochRef.current) return;
       const next = { ...statesRef.current };
       for (const token of todo) {
         if (next[token.id]?.status === "pending") next[token.id] = errorWord(token);
       }
       statesRef.current = next;
       setStates(next);
+    } finally {
+      for (const token of todo) inFlight.current.delete(token.id);
     }
   }
 
