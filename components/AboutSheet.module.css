@@ -1,16 +1,27 @@
-.body,
-.lines,
-.links {
-  margin: 0 0 var(--s3);
+.body {
+  margin: 0 0 14px;
   font-size: 15px;
   line-height: 22px;
 }
 
-.lines,
-.links {
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 16px;
   color: var(--ink-2);
   font-size: 13px;
   line-height: 18px;
+}
+
+.lines p {
+  margin: 0;
+}
+
+.links {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 22px;
 }
 
 .links a {
@@ -20,20 +31,30 @@
 .action {
   width: 100%;
   height: auto;
-  min-height: 44px;
-  margin-bottom: var(--s2);
+  min-height: 48px;
   justify-content: flex-start;
+  padding: 0;
   border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
   background: transparent;
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .compare {
   display: flex;
   align-items: center;
-  gap: var(--s2);
-  min-height: 44px;
-  color: var(--ink-2);
-  font-size: 13px;
-  line-height: 18px;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.compare span {
+  flex: 1;
 }

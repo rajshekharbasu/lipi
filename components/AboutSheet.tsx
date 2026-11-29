@@ -22,9 +22,11 @@ export function AboutSheet({ compare, onCompare, onReplay, onLearned, onClose }:
   return (
     <Sheet title="Lipi" onClose={onClose}>
       <p className={styles.body}>{copy.aboutBody}</p>
-      <p className={styles.lines}>
-        {copy.aboutDesigned} · {copy.aboutScripted} · {copy.aboutBy}
-      </p>
+      <div className={styles.lines}>
+        <p>{copy.aboutDesigned}</p>
+        <p>{copy.aboutScripted}</p>
+        <p>{copy.aboutBy}</p>
+      </div>
       {CASE_STUDY_READY ? (
         <p className={styles.links}>
           <Link href="/case-study">{copy.caseStudy}</Link>

@@ -15,15 +15,14 @@
 
 .sheet {
   position: relative;
-  width: 100%;
-  max-height: 78%;
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(78dvh, 640px);
   overflow: auto;
+  padding: 16px 16px 12px;
   background: var(--paper);
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  padding: var(--s4) var(--s4) calc(var(--s6) + env(safe-area-inset-bottom, 0px));
-  box-shadow: 0 -8px 30px rgba(17, 17, 17, 0.06);
+  border-radius: 18px;
+  text-align: start;
   overscroll-behavior: contain;
-  animation: sheet-fade var(--dur-fast) var(--ease);
 }
 
 .head {
@@ -43,11 +42,13 @@
 }
 
 .close {
-  min-height: 44px;
-  padding: 0 var(--s2);
-  color: var(--ink-2);
-  font-size: 13px;
-  line-height: 18px;
+  min-height: 32px;
+  margin-left: auto;
+  padding: 6px 2px;
+  background: transparent;
+  color: var(--system-blue);
+  font-size: 15px;
+  line-height: 20px;
   font-weight: 500;
 }
 

@@ -1,9 +1,17 @@
 .panel {
-  flex: 0 1 360px;
+  flex: 0 1 400px;
+  width: min(400px, 36vw);
   min-width: 280px;
+  height: min(844px, calc(100dvh - 48px));
+  align-self: center;
   display: flex;
   flex-direction: column;
   gap: var(--s4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: var(--s3);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
 }
 
 .eyebrow {
@@ -104,6 +112,37 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+}
+
+.study {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.study h3 {
+  margin: var(--s2) 0 0;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.study p,
+.study li {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.variants {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.thesis {
+  font-weight: 600;
 }
 
 .fine {

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Anek_Devanagari } from "next/font/google";
 import "@ui-sdk/core/web.css";
+import "slot-text/style.css";
 import "@/styles/global.css";
 
 const devanagari = Anek_Devanagari({
