@@ -36,6 +36,8 @@ export interface LexiconEntry {
   guess: number;
   roman?: string;
   aliases?: string[];
+  /** false = several readings, but rarely misread in chat. Don't underline it outside scenarios. */
+  flag?: boolean;
 }
 
 export interface Scenario {

@@ -11,6 +11,12 @@ function word(raw: string, index = 0): Token {
   return { ...token, index, id: `${index}:${token.raw}` };
 }
 
+function flaggedCores(text: string, scenarioId?: string) {
+  return interpret(splitDraft(`${text} `, 9999).tokens, { scenarioId })
+    .filter((word) => word.ambiguous)
+    .map((word) => word.token.core);
+}
+
 const instant = {
   latency: "0" as const,
   sleep: async () => {},
@@ -84,6 +90,23 @@ describe("fakeModel", () => {
     await convert([word("kal")], ctx);
     await convert([word("kal")], ctx);
     await expect(convert([word("kal")], ctx)).rejects.toThrow(/convert/i);
+  });
+
+  it("flags only the overridden word inside a scenario", () => {
+    expect(flaggedCores("main kal office nahi aa paunga, meeting 9:30am ko shift kar do", "meeting")).toEqual(["main"]);
+  });
+
+  it("keeps a correct scenario quiet", () => {
+    expect(flaggedCores("office aaj band hai, kal milte hain", "closed")).toEqual([]);
+    expect(flaggedCores("bhai mera UPI kaam nahi kar raha, ₹500 bhej de", "upi")).toEqual([]);
+  });
+
+  it("flags both overridden occurrences", () => {
+    expect(flaggedCores("tum the kahan? hum sab wait kar rahe the", "where")).toEqual(["the", "the"]);
+  });
+
+  it("outside scenarios, respects flag:false", () => {
+    expect(flaggedCores("the kar")).toEqual(["the"]);
   });
 
   it("drops nothing from interpret when tokens are independent", () => {

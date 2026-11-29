@@ -24,7 +24,8 @@ function parseEntry(value: unknown): LexiconEntry | null {
     ? value.aliases.filter((alias): alias is string => typeof alias === "string")
     : undefined;
   const roman = typeof value.roman === "string" ? value.roman : undefined;
-  return { readings, guess: value.guess, roman, aliases };
+  const flag = typeof value.flag === "boolean" ? value.flag : undefined;
+  return { readings, guess: value.guess, roman, aliases, flag };
 }
 
 function loadLexicon(input: unknown): Map<string, LexiconEntry> {
@@ -133,7 +134,7 @@ export function interpret(tokens: Token[], ctx: InterpretCtx = {}): WordState[] 
       guessIndex,
       chosenIndex,
       source,
-      ambiguous: entry.readings.length > 1 && chosenIndex === undefined,
+      ambiguous: entry.readings.length > 1 && chosenIndex === undefined && (scenario ? override !== undefined : entry.flag !== false),
       roman: entry.roman,
     } satisfies WordState;
   });
