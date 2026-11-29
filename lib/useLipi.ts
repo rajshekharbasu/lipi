@@ -111,6 +111,7 @@ export function useLipi() {
   const lastLive = useRef(0);
   const introFinished = useRef(false);
   const skipIntro = useRef(false);
+  const rememberedShown = useRef(new Set<string>());
 
   function go(next: Phase) {
     phaseRef.current = next;
@@ -123,11 +124,14 @@ export function useLipi() {
   }
 
   function memoryForConvert() {
-    return memoryStore.read();
+    return phaseRef.current === "typing" ? undefined : memoryStore.read();
   }
 
   function noteRemembered(cores: string[]) {
-    if (cores.length > 0) showRemembered();
+    const fresh = cores.filter((core) => !rememberedShown.current.has(core));
+    if (fresh.length === 0) return;
+    for (const core of fresh) rememberedShown.current.add(core);
+    showRemembered();
   }
 
   function invalidate() {
@@ -311,7 +315,7 @@ export function useLipi() {
     invalidate();
     const words = interpret(todo, {
       scenarioId: scenarioRef.current ?? undefined,
-      memory: memoryStore.read(),
+      memory: memoryForConvert(),
     });
     const next = { ...statesRef.current };
     for (const word of words) next[word.token.id] = word;
@@ -415,7 +419,7 @@ export function useLipi() {
     setContact(scenario.contact);
     setScenario("meeting");
     const split = splitDraft(scenario.input, scenario.input.length);
-    const words = interpret(split.tokens, { scenarioId: "meeting", memory: memoryStore.read() });
+    const words = interpret(split.tokens, { scenarioId: "meeting" });
     const next: Record<string, WordState> = {};
     for (const word of words) next[word.token.id] = word;
     const incoming: ChatBubble = { id: "in", from: "them", text: scenario.incoming };
