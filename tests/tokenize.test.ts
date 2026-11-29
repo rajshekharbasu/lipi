@@ -11,7 +11,7 @@ describe("tokenize", () => {
       lead: "",
       trail: ",",
       index: 0,
-      id: "0:paunga,",
+      id: "paunga#0",
     });
     expect(draft.heldId).toBeNull();
   });
@@ -44,7 +44,7 @@ describe("tokenize", () => {
     const draft = splitDraft(text, text.length);
     expect(draft.tokens.map((token) => token.core)).toEqual(["main", "kal"]);
     expect(draft.gaps).toEqual(["", "  "]);
-    expect(draft.heldId).toBe("1:kal");
+    expect(draft.heldId).toBe("kal#0");
   });
 
   it("does not hold a word once a space follows it", () => {
@@ -56,7 +56,7 @@ describe("tokenize", () => {
   it("holds the word that contains the caret", () => {
     const text = "main kal";
     const draft = splitDraft(text, 2);
-    expect(draft.heldId).toBe("0:main");
+    expect(draft.heldId).toBe("main#0");
     expect(draft.tokens.map((token) => token.core)).toEqual(["main", "kal"]);
   });
 

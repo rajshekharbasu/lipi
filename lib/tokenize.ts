@@ -50,6 +50,7 @@ export function splitDraft(text: string, caret: number): DraftSplit {
   const boundedCaret = Math.max(0, Math.min(caret, text.length));
   const tokens: Token[] = [];
   const gaps: string[] = [];
+  const seen = new Map<string, number>();
   let cursor = 0;
   let index = 0;
   let heldId: string | null = null;
@@ -58,8 +59,10 @@ export function splitDraft(text: string, caret: number): DraftSplit {
   for (const span of spansOf(text)) {
     const edges = splitEdges(span.raw);
     if (edges.core.length === 0) continue;
+    const occurrence = seen.get(edges.core) ?? 0;
+    seen.set(edges.core, occurrence + 1);
     const token: Token = {
-      id: `${index}:${span.raw}`,
+      id: `${edges.core}#${occurrence}`,
       index,
       raw: span.raw,
       core: edges.core,

@@ -238,6 +238,8 @@ export function useLipi() {
     const ids = new Set(split.tokens.map((token) => token.id));
     const pruned = prune(statesRef.current, ids);
     for (const token of split.tokens) {
+      const existing = pruned[token.id];
+      if (existing && existing.token.raw !== token.raw) pruned[token.id] = { ...existing, token };
       if (token.id === split.heldId) {
         const existing = pruned[token.id];
         if (existing && existing.status !== "settled") delete pruned[token.id];

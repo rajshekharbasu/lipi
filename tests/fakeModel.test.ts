@@ -8,7 +8,7 @@ function word(raw: string, index = 0): Token {
   const draft = splitDraft(text, text.length);
   const token = draft.tokens[index] ?? draft.tokens[0];
   if (!token) throw new Error(`no token for ${raw}`);
-  return { ...token, index, id: `${index}:${token.raw}` };
+  return token;
 }
 
 function flaggedCores(text: string, scenarioId?: string) {
