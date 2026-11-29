@@ -1,0 +1,63 @@
+[
+  {
+    "id": "meeting",
+    "chip": "main kal office nahi aa paunga…",
+    "contact": "Priya · Manager",
+    "incoming": "कल की मीटिंग का टाइम कन्फर्म करो?",
+    "input": "main kal office nahi aa paunga, meeting 9:30am ko shift kar do",
+    "guessOverrides": { "main": 1 },
+    "expectedNative": "मैं कल ऑफिस नहीं आ पाऊँगा, मीटिंग 9:30am को शिफ्ट कर दो",
+    "spokenReplacements": { "9:30am": "सुबह साढ़े नौ बजे" },
+    "audio": { "raw": "/audio/meeting-raw.mp3", "composed": "/audio/meeting-lipi.mp3" }
+  },
+  {
+    "id": "plan",
+    "chip": "mujhe to lagta hai…",
+    "contact": "Rahul",
+    "incoming": "नया प्लान कैसा लगा?",
+    "input": "mujhe to lagta hai ki ye plan kaam karega",
+    "guessOverrides": { "ki": 1 },
+    "expectedNative": "मुझे तो लगता है कि ये प्लान काम करेगा",
+    "spokenReplacements": {}
+  },
+  {
+    "id": "baat",
+    "chip": "sun na, mujhe ek bat batani hai",
+    "contact": "Ananya",
+    "incoming": "क्या हुआ? सब ठीक?",
+    "input": "sun na, mujhe ek bat batani hai",
+    "guessOverrides": { "bat": 1 },
+    "expectedNative": "सुन ना, मुझे एक बात बतानी है",
+    "spokenReplacements": {}
+  },
+  {
+    "id": "closed",
+    "chip": "office aaj band hai…",
+    "contact": "Rahul",
+    "incoming": "आज ऑफिस आ रहा है?",
+    "input": "office aaj band hai, kal milte hain",
+    "guessOverrides": {},
+    "expectedNative": "ऑफिस आज बंद है, कल मिलते हैं",
+    "spokenReplacements": {}
+  },
+  {
+    "id": "upi",
+    "chip": "bhai mera UPI kaam nahi kar raha…",
+    "contact": "Karan",
+    "incoming": "क्या हुआ?",
+    "input": "bhai mera UPI kaam nahi kar raha, ₹500 bhej de",
+    "guessOverrides": {},
+    "expectedNative": "भाई मेरा UPI काम नहीं कर रहा, ₹500 भेज दे",
+    "spokenReplacements": { "upi": "यूपीआई", "₹500": "पाँच सौ रुपये" }
+  },
+  {
+    "id": "where",
+    "chip": "tum the kahan?…",
+    "contact": "Ananya",
+    "incoming": "सॉरी, लेट हो गई!",
+    "input": "tum the kahan? hum sab wait kar rahe the",
+    "guessOverrides": { "the": 1 },
+    "expectedNative": "तुम थे कहाँ? हम सब वेट कर रहे थे",
+    "spokenReplacements": {}
+  }
+]

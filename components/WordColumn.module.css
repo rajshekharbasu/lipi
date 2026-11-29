@@ -1,0 +1,128 @@
+.col {
+  position: relative;
+  display: flex;
+}
+
+.coached {
+  z-index: 4;
+}
+
+.hit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px 4px 0;
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.roman {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 450;
+  font-variation-settings: "wdth" 100, "wght" 450;
+  white-space: nowrap;
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 36px;
+  min-width: 28px;
+}
+
+.native {
+  font-family: var(--font-deva);
+  font-size: 22px;
+  line-height: 36px;
+  font-weight: 500;
+  font-variation-settings: "wdth" 100, "wght" 500;
+  white-space: nowrap;
+}
+
+.pending {
+  width: 70%;
+  height: 2px;
+  margin-bottom: 16px;
+  background: var(--spectrum);
+}
+
+.threshold {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--spectrum);
+}
+
+.dots {
+  height: 2px;
+  width: 100%;
+  background: var(--spectrum);
+  mask-image: radial-gradient(circle, #000 1px, transparent 1.2px);
+  mask-size: 6px 2px;
+  mask-repeat: repeat-x;
+  mask-position: center;
+}
+
+.ink {
+  height: 2px;
+  width: 100%;
+  background: var(--ink);
+  animation: ink 1.5s var(--ease) forwards;
+}
+
+.unknown {
+  border-radius: var(--radius-sm);
+  outline: 1px dashed var(--ink-2);
+  outline-offset: 2px;
+}
+
+.warn {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.tip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 4px);
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 8px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 18px;
+  z-index: 5;
+}
+
+@keyframes ink {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

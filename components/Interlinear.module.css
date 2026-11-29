@@ -1,0 +1,65 @@
+.wrap {
+  flex: none;
+  max-height: 40%;
+  overflow: auto;
+  padding: var(--s3) var(--s4) var(--s2);
+  border-top: 1px solid var(--line);
+  overscroll-behavior: contain;
+}
+
+.withCoach {
+  padding-top: 52px;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2px 8px;
+}
+
+.chip {
+  display: inline-block;
+  margin: 0 0 var(--s2);
+  padding: 4px 8px;
+  background: var(--paper-2);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.typing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+  padding: 2px 4px 0;
+}
+
+.roman {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.slot {
+  min-height: 36px;
+}
+
+.typed {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.spoken {
+  margin: var(--s2) 0 0;
+  font-family: var(--font-deva);
+  font-size: 22px;
+  line-height: 36px;
+  font-weight: 500;
+  font-variation-settings: "wdth" 100, "wght" 500;
+}

@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light dark;
+
+  /* Roles. Hex values are community measurements of adaptive system colors, not official Apple values. */
+  --system-blue: #007aff;
+  --label: #000000;
+  --secondary-label: #3c3c43;
+  --system-background: #ffffff;
+  --secondary-background: #f2f2f7;
+  --tertiary-background: #e5e5ea;
+  --separator: rgba(60, 60, 67, 0.18);
+  --system-green: #34c759;
+  --system-red: #ff3b30;
+
+  --ui-background: var(--system-background);
+  --ui-foreground: var(--label);
+  --ui-muted: var(--secondary-background);
+  --ui-muted-foreground: var(--secondary-label);
+  --ui-border: var(--separator);
+  --ui-input: var(--separator);
+  --ui-primary: var(--system-blue);
+  --ui-primary-foreground: #ffffff;
+  --ui-destructive: var(--system-red);
+  --ui-ring: var(--system-blue);
+  --ui-ring-border: var(--system-blue);
+  --ui-overlay: rgba(0, 0, 0, 0.28);
+  --ui-radius: 12px;
+  --ui-font-sans: "SF Pro", system-ui, -apple-system, sans-serif;
+
+  --paper: var(--system-background);
+  --paper-2: var(--secondary-background);
+  --ink: var(--label);
+  --ink-2: var(--secondary-label);
+  --line: var(--separator);
+  --bubble-in: var(--tertiary-background);
+  --bubble-out: var(--system-blue);
+  --spectrum-blue: var(--system-blue);
+  --spectrum-orange: var(--system-blue);
+  --spectrum: var(--system-blue);
+  --primary: var(--system-blue);
+  --primary-foreground: #ffffff;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-bubble: 18px;
+  --dur-fast: 100ms;
+  --dur: 220ms;
+  --dur-slow: 400ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s8: 32px;
+  --s12: 48px;
+  --s16: 64px;
+  --font-sans: "SF Pro", system-ui, -apple-system, sans-serif;
+  --font-deva: var(--font-anek-devanagari), sans-serif;
+  --font-latin: var(--font-sans);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --system-blue: #0a84ff;
+    --label: #ffffff;
+    --secondary-label: #ebebf5;
+    --system-background: #000000;
+    --secondary-background: #1c1c1e;
+    --tertiary-background: #2c2c2e;
+    --separator: rgba(84, 84, 88, 0.65);
+    --system-green: #30d158;
+    --system-red: #ff453a;
+    --ui-primary-foreground: #ffffff;
+    --ui-overlay: rgba(0, 0, 0, 0.5);
+    --primary-foreground: #ffffff;
+  }
+}

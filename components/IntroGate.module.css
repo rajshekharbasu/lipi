@@ -1,0 +1,142 @@
+.gate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  height: 100%;
+  overflow: auto;
+  padding: calc(var(--s8) + env(safe-area-inset-top, 0px)) var(--s6)
+    calc(var(--s8) + env(safe-area-inset-bottom, 0px));
+}
+
+.mark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.ink {
+  width: 28px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.spectrum {
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--spectrum);
+}
+
+.title {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+
+.body {
+  margin: 0;
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.sample {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 28px 18px;
+  background: var(--bubble-in);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.roman {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.native {
+  font-family: var(--font-deva);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 500;
+}
+
+.dots {
+  width: 72px;
+  height: 3px;
+  margin-top: 4px;
+  background: var(--spectrum);
+  mask-image: radial-gradient(circle, #000 1.1px, transparent 1.3px);
+  mask-size: 8px 3px;
+  mask-repeat: repeat-x;
+}
+
+.note {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.beats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.beats li {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.index {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--paper-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.beatTitle,
+.beatBody {
+  display: block;
+}
+
+.beatTitle {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.beatBody {
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.show {
+  width: 100%;
+  min-height: 48px;
+  border-color: var(--system-blue);
+  background: var(--system-blue);
+  color: #ffffff;
+}
+
+.skip {
+  align-self: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+}

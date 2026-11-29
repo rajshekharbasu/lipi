@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#FAFAF7"/>
+  <text x="96" y="250" fill="#111111" font-family="Georgia, serif" font-size="92">Lipi</text>
+  <text x="96" y="330" fill="#5C5C5C" font-family="Georgia, serif" font-size="32">What you typed, and how it was read.</text>
+  <path d="M96 390h420" stroke="#E7E4DD" stroke-width="2"/>
+  <path d="M96 390h220" stroke="url(#s)" stroke-width="4" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="s" x1="96" y1="0" x2="316" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2F5BEA"/>
+      <stop offset="1" stop-color="#F2762E"/>
+    </linearGradient>
+  </defs>
+</svg>

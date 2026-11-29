@@ -1,0 +1,23 @@
+.scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0 var(--s3) var(--s2);
+  scroll-snap-type: x proximity;
+}
+
+.row {
+  display: flex;
+  gap: var(--s2);
+  width: max-content;
+}
+
+.chip {
+  height: auto;
+  min-height: 44px;
+  border: 0;
+  background: var(--paper-2);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 18px;
+  scroll-snap-align: start;
+}

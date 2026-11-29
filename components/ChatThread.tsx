@@ -1,0 +1,37 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import type { ChatBubble } from "@/lib/types";
+import { Bubble } from "./Bubble";
+import styles from "./ChatThread.module.css";
+
+interface ChatThreadProps {
+  messages: ChatBubble[];
+  coachCore: string | null;
+  onOpen: (bubbleId: string, wordId: string, anchor: HTMLElement) => void;
+  onDismissCoach: () => void;
+}
+
+export function ChatThread({ messages, coachCore, onOpen, onDismissCoach }: ChatThreadProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.scrollTop = el.scrollHeight;
+  }, [messages]);
+
+  return (
+    <div ref={ref} className={styles.thread} role="log" aria-live="off" aria-relevant="additions">
+      {messages.map((bubble) => (
+        <Bubble
+          key={bubble.id}
+          bubble={bubble}
+          coachCore={bubble.from === "me" ? coachCore : null}
+          onOpen={(wordId, anchor) => onOpen(bubble.id, wordId, anchor)}
+          onDismissCoach={onDismissCoach}
+        />
+      ))}
+    </div>
+  );
+}

@@ -1,0 +1,41 @@
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: calc(var(--s8) + env(safe-area-inset-top, 0px)) var(--s4) calc(var(--s12) + env(safe-area-inset-bottom, 0px));
+}
+
+.page h1 {
+  margin: 0 0 var(--s4);
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+}
+
+.page h2 {
+  margin: var(--s8) 0 var(--s2);
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.page p {
+  margin: 0 0 var(--s3);
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.back a {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.note {
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 22px;
+}
