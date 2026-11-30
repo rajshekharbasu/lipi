@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { copy } from "@/lib/copy";
 import { audioEnabled } from "@/lib/params";
 import { useLipi } from "@/lib/useLipi";
@@ -18,6 +19,7 @@ import { ReviewSheet } from "./ReviewSheet";
 import { VariantSwitcher } from "./VariantSwitcher";
 import { ViewSwitch } from "./ViewSwitch";
 import { CheckChip } from "./CheckChip";
+import { DemoDialog } from "./DemoDialog";
 import { CoachMark } from "./CoachMark";
 import { ThreadNote } from "./ThreadNote";
 import { WhyPanel } from "./WhyPanel";
@@ -25,17 +27,18 @@ import styles from "./LipiApp.module.css";
 
 export function LipiApp() {
   const app = useLipi();
+  const [demoOpen, setDemoOpen] = useState(false);
   const audioOn = audioEnabled();
   const clip = audioOn ? app.scenario?.audio : undefined;
   const canListen = Boolean(clip && app.audioMatches);
   const listenReason = app.scenario?.audio && !app.audioMatches ? copy.audioFix : copy.audioFree;
-  const modal = app.aboutOpen || app.learnedOpen || app.reviewOpen;
+  const modal = app.aboutOpen || app.learnedOpen || app.reviewOpen || demoOpen;
   const coachCore = app.coach && (app.coach.kind === "word" || app.coach.kind === "bubble") ? app.coach.core : null;
 
   return (
     <div className={styles.stage}>
       <h1 className="sr-only">{copy.pageTitle}</h1>
-      <WhyPanel onAbout={app.openAbout} />
+      <WhyPanel onAbout={app.openAbout} onDemo={() => setDemoOpen(true)} />
       <PhoneFrame>
         {app.showGate ? (
           <IntroGate onShow={() => app.leaveGate("demo")} onSkip={() => app.leaveGate("chat")} />
@@ -48,7 +51,7 @@ export function LipiApp() {
             onAbout={app.openAbout}
           />
           <ChatThread
-            note={<ThreadNote onMore={app.openAbout} />}
+            note={<ThreadNote onMore={app.openAbout} onDemo={() => setDemoOpen(true)} />}
             messages={app.messages}
             coachCore={app.coach?.kind === "bubble" ? coachCore : null}
             onOpen={app.openBubbleWord}
@@ -139,6 +142,7 @@ export function LipiApp() {
           />
         ) : null}
       </PhoneFrame>
+      {demoOpen ? <DemoDialog onClose={() => setDemoOpen(false)} /> : null}
       {app.params.research && !modal ? <VariantSwitcher variant={app.params.variant} onChange={app.setVariant} /> : null}
     </div>
   );

@@ -1,0 +1,38 @@
+.dialog {
+  width: min(960px, calc(100vw - 32px));
+  padding: 16px;
+  background: var(--paper);
+  border-radius: 18px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.close {
+  min-height: 32px;
+  padding: 6px 2px;
+  background: transparent;
+  color: var(--system-blue);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111;
+  border-radius: 12px;
+}

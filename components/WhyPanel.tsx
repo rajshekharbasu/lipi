@@ -8,7 +8,7 @@ import styles from "./WhyPanel.module.css";
 
 const unfinished = (value: string) => /TODO|\[HUMAN\]/.test(value);
 
-export function WhyPanel({ onAbout }: { onAbout: () => void }) {
+export function WhyPanel({ onAbout, onDemo }: { onAbout: () => void; onDemo: () => void }) {
   return (
     <aside className={styles.panel} aria-labelledby="why-title">
       <p className={styles.eyebrow}>{copy.whyEyebrow}</p>
@@ -37,6 +37,9 @@ export function WhyPanel({ onAbout }: { onAbout: () => void }) {
       <p className={styles.try}>{copy.whyTry}</p>
       <p className={styles.links}>
         {CASE_STUDY_READY ? <Link href="/case-study">{copy.caseStudy}</Link> : null}
+        <button type="button" onClick={onDemo}>
+          {copy.watchDemo}
+        </button>
         <button type="button" onClick={onAbout}>
           {copy.about}
         </button>

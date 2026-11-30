@@ -44,6 +44,7 @@ export const copy = {
   checkNext: "Next",
   skip: "Skip",
   about: "About Lipi",
+  watchDemo: "Watch demo",
   close: "Close",
   replay: "Replay intro",
   learnedLink: "Words Lipi has learned",
